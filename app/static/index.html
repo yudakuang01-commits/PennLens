@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PennLens · Campus photo locator</title>
+<meta name="description" content="Locate photos around Penn's Engineering Quad with on-device visual search and an interactive campus map.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="decode.js"></script><script defer src="map.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="brand"><svg width="36" height="40" viewBox="0 0 36 40" aria-hidden="true"><path d="M18 39Q2 24 2 17a16 16 0 0 1 32 0q0 8-16 22" fill="#056552"/><circle cx="18" cy="17" r="9.5" fill="white"/><circle cx="18" cy="17" r="5.4" fill="#056552"/></svg>PennLens</div>
+<nav><button id="locate" aria-pressed="true">Locator</button><button id="results" aria-pressed="false">Evaluation</button></nav>
+<button id="about"><span>?</span> How it works</button></header>
+<main id="tool">
+<aside>
+<div class="kicker">UNIVERSITY OF PENNSYLVANIA</div>
+<h1>Photo locator</h1>
+<p>Find where a photo was taken near Penn’s Engineering Quad.</p>
+<div id="photo"><img id="preview" alt="Selected campus photo"><span id="badge">Example</span>
+<button id="clear" title="Clear photo" aria-label="Clear photo">×</button>
+<span id="empty" hidden>Drop a campus photo here</span></div>
+<input hidden id="file" type="file" accept="image/jpeg,image/webp,image/png">
+<button class="primary" id="choose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Choose photo</button>
+<div class="sub">JPEG, PNG or WebP · Up to 12 MiB</div>
+<h2>Try an example</h2><div id="examples"></div>
+<div class="bottom"><div class="engine"><strong>Run inference</strong><select id="engine" aria-label="Inference mode"><option value="device">In browser</option></select></div>
+<p id="privacy">Your photo stays on this device. First use downloads about 40 MB.</p></div>
+</aside>
+<div class="panel">
+<div id="map" tabindex="0" aria-label="Interactive map of Penn. Drag to pan, use plus and minus to zoom, or use the arrow keys.">
+<canvas id="campus"></canvas>
+<div id="pin" hidden><span id="pinText">Estimated location</span><svg width="46" height="55" viewBox="0 0 46 55"><path d="M23 52C17 45 3 30 3 22a20 20 0 1 1 40 0c0 8-14 23-20 30Z" fill="#046c55" stroke="white" stroke-width="3"/><circle cx="23" cy="22" r="7" fill="white"/></svg></div>
+</div>
+<div class="controls"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="home" title="Recenter map" aria-label="Recenter map"><svg height="22" width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button></div>
+<div id="legend"><label><input type="checkbox" id="neighbors" checked>Nearby matches</label><label><input type="checkbox" id="truth">Photo label</label></div>
+<div class="result">
+<div id="status" role="status"></div>
+<div id="detail" hidden><div class="row"><b id="coords"></b><button id="copy" title="Copy coordinates" aria-label="Copy coordinates"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 6V3H3v12h3"/></svg></button></div>
+<div class="row"><span id="source"></span><button id="rerun">Run again</button></div>
+<details id="list"><summary>View five visual matches</summary><div id="hits"></div><small>Cosine similarity measures visual resemblance, not location confidence.</small></details></div>
+</div>
+<a class="credit" href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">© OpenStreetMap contributors</a>
+</div></main>
+<article id="study" hidden><div class="kicker">MODEL EVALUATION</div><h1>How close are the estimates?</h1>
+<p>We compared the camera coordinates with the photo labels, then averaged errors within each stop. Each stop counts equally.</p>
+<h2>Browser results on 119 validation photos</h2>
+<p>Chrome averaged <b>38.82 m</b> across 15 stops. Half the photos landed within 23.22 m of their labels, while the worst missed by 272 m. We ran the browser app locally using the same model and 1,940 reference vectors as this site.</p>
+<h2>Model comparison on the same validation photos</h2>
+<p>The bars show mean error per stop in a Python experiment. Lower is better. The INT8 export agreed with the original model on 107 of 119 nearest matches. Different runtimes can change close rankings.</p>
+<div id="bars"></div>
+<h2>Earlier held-out study · original PyTorch model</h2>
+<p>The original DINO-1NN model averaged 43.13 m across 20 withheld stops (162 photos). The coordinate median baseline averaged 93.21 m. The 90th percentile photo error was 102.92 m. These results apply to the earlier model. The browser model has no new independent test score.</p>
+<h2>Where it fails</h2><p>Similar façades can be far apart. GPS labels drift and some buildings are visible from multiple streets. Even a photo taken outside campus will return a campus match. Use the map for exploration only.</p>
+<button class="primary" id="back">Open locator</button></article>
+<dialog id="info"><button id="close" aria-label="Close">×</button><h1>How it works</h1>
+<p>Choose a photo or drop it on the preview. A small DINOv2 encoder turns 224 × 224 pixels into a visual fingerprint. The closest of 1,940 references supplies the camera coordinates. Location tags and filenames play no part.</p>
+<p>The green pin shows the selected match. Smaller circles show other candidates. For examples, enable “Photo label” to compare with the recorded GPS position. The initial example results are precomputed. Run again to perform inference.</p>
+<p>Browser mode downloads a model once per session. It sends no photos to the server. The optional local API receives only photos you choose in server mode.</p>
+<p><b>Coverage</b> · The Penn campus block between 33rd, 34th, Walnut and Spruce. Results can be wrong by hundreds of meters. This independent project is unaffiliated with the university.</p>
+<p><b>Credits</b> · Examples from AMXium. Gallery derived from AMXium, andyxdev and Jske25 under CC BY 4.0. Map data © OpenStreetMap contributors, ODbL. <a href="credits.html" target="_blank" rel="noreferrer">Sources and licenses</a></p></dialog>
+</body></html>
