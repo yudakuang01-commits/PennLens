@@ -1,0 +1,7 @@
+**
+!Dockerfile
+!requirements-api.txt
+!app/
+!app/**
+**/__pycache__/
+**/.DS_Store

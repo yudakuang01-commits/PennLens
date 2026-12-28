@@ -1,0 +1,14 @@
+services:
+  pennlens:
+    build: .
+    ports:
+      - "127.0.0.1:8764:8000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=120m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 2g
+    pids_limit: 128
