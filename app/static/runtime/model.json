@@ -1,0 +1,16 @@
+{
+  "parts": [
+    "encoder-0.bin",
+    "encoder-1.bin",
+    "encoder-2.bin"
+  ],
+  "rows": 1940,
+  "dim": 768,
+  "sha256": {
+    "encoder-0.bin": "420d7a7d2f72b70e66198246b884db4733c526fa135fb3aa7e39f13a6ecbb4ec",
+    "encoder-1.bin": "f0137a22385af84cb007706bbdb103327e45962beb54b09e2f6c6872bbd98716",
+    "encoder-2.bin": "f4b8bdb70de4eebd657cfbb7814ff683ee49230961d075e139fd8d255dee3d6c",
+    "gallery.bin": "7fd20c1698056f0d539a7e2e6f48d996811577b75321e7221d79dfc57defa24a"
+  },
+  "bytes": 23283827
+}
