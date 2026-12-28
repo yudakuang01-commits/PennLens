@@ -15,7 +15,7 @@ The public build does inference on the device. The three processed examples have
 
 ## Run the service
 
-Use Python 3.11 with a fresh virtual environment. Development also ran on macOS arm64 with Python 3.9.6. On macOS, ./run_local.command creates a project environment and starts the service. The first installation needs network access.
+Use Python 3.11 with a fresh virtual environment. Development also ran on macOS arm64 with Python 3.9.6. On macOS, `zsh run_local.command` creates a project environment and starts the service. The first installation needs network access.
 
 ~~~sh
 python3 -m venv .venv
@@ -74,6 +74,6 @@ python static_release.py dist
 python e2e.py --chromium --static --url https://pennlens-campus.chalky-clove-9205.chatgpt.site
 ~~~
 
-Start a fresh local API before running python load_test.py to avoid carrying over rate limits. The [workflow](.github/workflows/ci.yml) is configured to test the container and upload a three-day static build artifact. Deploy only the contents of a fresh dist directory over HTTPS. Publishing to the existing demo is a separate step. [Public browser evidence](results/v4/public-browser.json) covers Chrome and Playwright WebKit, including narrow viewport checks. Docker and hosted Actions require a separate run.
+Start a fresh local API before running python load_test.py to avoid carrying over rate limits. The [workflow](.github/workflows/ci.yml) is configured to test the container and retain the static build and browser results for three days. Deploy only the contents of a fresh dist directory over HTTPS. Publishing to the existing demo is a separate step. [Public browser evidence](results/v4/public-browser.json) covers Chrome and Playwright WebKit, including narrow viewport checks. [GitHub Actions run](https://github.com/yudakuang01-commits/PennLens/actions/runs/52231663102) verified the API in Docker, Chromium and WebKit on Ubuntu 24.04.
 
 The [credits](app/static/credits.html) identify the three CC BY 4.0 collections, modified example photos, ODbL map, Apache-licensed encoder and decoder, and ONNX Runtime Web. Retain those notices when distributing the demo.
