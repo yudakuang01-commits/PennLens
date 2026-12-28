@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.60 ships browser builds for this runner.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -21,6 +21,11 @@ jobs:
         with:
           name: pennlens-static
           path: dist
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-results
+          path: browser.json
           retention-days: 3
       - run: docker compose logs
         if: failure()
