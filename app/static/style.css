@@ -37,3 +37,25 @@ dialog,article{padding:36px;max-width:790px;margin:auto}dialog{width:min(550px,9
 article h2{font-size:1.25rem;margin-top:30px}article .primary{width:fit-content}#bars div{display:grid;grid-template-columns:135px 1fr 75px;gap:8px;align-items:center;font-size:.92rem;padding:6px 0}#bars i{height:12px;background:#16876e;border-radius:3px}
 @media(max-height:800px) and (min-width:761px){aside{padding-top:20px}#photo{height:22vh}h2{margin-top:14px}.bottom{margin-top:18px;padding-top:12px}aside p{margin-bottom:13px}}
 @media(max-width:760px){header{height:62px;padding:0 14px}.brand{font-size:1.23rem;gap:5px}.brand svg{width:25px}nav{position:static;transform:none;gap:6px;font-size:.9rem}nav button{padding:4px 4px 0}#about{font-size:0;gap:0;padding:5px}#about span{font-size:.88rem}main{height:auto;display:flex;flex-direction:column}aside{padding:18px 18px 15px;display:grid;grid-template-columns:1.15fr 1fr;gap:10px 14px}aside>.kicker,aside>p,.sub{display:none}aside h1{grid-column:1/3;margin:0;font-size:1.67rem}#photo{height:150px;grid-row:2/5;grid-column:1}#badge{display:none}#clear{top:6px;right:6px}aside h2{margin:0;grid-column:2;grid-row:2;font-size:.92rem}#examples{grid-column:2;grid-row:3;gap:7px}#examples button{height:57px;border-radius:6px}.primary{font-size:.9rem;margin:0;padding:10px 4px}#choose{grid-row:4;grid-column:2}.bottom{grid-column:1/3;margin-top:2px;padding-top:7px}.bottom p{font-size:.82rem;margin:4px 0 0}.panel{height:66dvh;min-height:474px}#legend{top:12px;left:12px;font-size:.8rem;padding:10px;gap:12px}.controls{top:12px;right:12px}.controls button{width:38px;height:40px}.result{left:12px;bottom:26px;padding:12px 15px;width:calc(100% - 24px)}#coords{font-size:1.16rem}details{margin-top:9px;padding-top:8px}article,dialog{padding:23px}article .primary{padding:12px}#bars div{grid-template-columns:117px 1fr 60px;font-size:.85rem}}
+
+/* Fit wider system fonts and constrained mobile viewports without clipping controls. */
+@media (max-width:760px) {
+  aside { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) }
+  .engine { flex-wrap:wrap; gap:4px }
+  #legend { max-width:calc(100% - 74px); flex-wrap:wrap; row-gap:6px }
+  #coords { overflow-wrap:anywhere }
+}
+@media (max-width:380px) {
+  header { padding:0 8px; height:auto; min-height:58px; flex-wrap:wrap; gap:2px }
+  .brand { font-size:1.07rem; gap:3px; letter-spacing:-.8px }
+  .brand svg { width:21px }
+  nav { font-size:.8rem; gap:3px; height:54px }
+  nav button { padding-inline:3px }
+  #about { padding:5px 3px }
+  aside { padding-inline:12px; column-gap:10px }
+  #choose { font-size:.82rem; gap:4px }
+  #legend { font-size:.74rem; padding:8px; column-gap:8px }
+  #legend input { margin-right:4px }
+  #hits button { flex-wrap:wrap }
+  #coords { font-size:1rem }
+}
